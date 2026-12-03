@@ -10,7 +10,7 @@ extrakto="$BASE_PATH_E"/extrakto_plugin.py
 pane_id=$1
 split_direction=$(get_option "@extrakto_split_direction" "a")
 
-if [[ "$split_direction" = "a" ]]; then
+if [[ "$split_direction" == "a" ]]; then
     if [[ -n "$($TMUX_BIN list-commands popup 2>/dev/null)" ]]; then
         split_direction="p"
     else
@@ -24,7 +24,7 @@ if [[ -n "$2" ]]; then
     extra_options="-e extrakto_inital_mode=$2"
 fi
 
-if [[ "$split_direction" = "p" ]]; then
+if [[ "$split_direction" == "p" ]]; then
     popup_size=$(get_option "@extrakto_popup_size" "90%")
     popup_width=$(echo "$popup_size" | cut -d',' -f1)
     popup_height=$(echo "$popup_size" | cut -d',' -f2)
